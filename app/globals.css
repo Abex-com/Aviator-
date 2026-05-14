@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   AVIATOR — Ultra-Premium Cinematic Aviation Design System
+   Aesthetic: Gulfstream × Apple × Aman Resorts × Rolls-Royce
+   Mood: calm, monumental, spacious, emotionally expensive
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Custom Properties ─────────────────────────────────── */
+:root {
+  --color-bg: #080808;
+  --color-bg-elevated: #0d0d0d;
+  --color-bg-glass: rgba(12, 12, 12, 0.55);
+  --color-surface: #131313;
+  --color-border: rgba(255, 255, 255, 0.04);
+  --color-border-hover: rgba(255, 255, 255, 0.08);
+  --color-text-primary: #f0ebe4;
+  --color-text-secondary: rgba(240, 235, 228, 0.42);
+  --color-text-muted: rgba(240, 235, 228, 0.22);
+  --color-accent: #c4a265;
+  --color-accent-dim: rgba(196, 162, 101, 0.12);
+  --color-accent-glow: rgba(196, 162, 101, 0.06);
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-dramatic: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* ── Base Reset ────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Luxury Cursor ─────────────────────────────────────── */
+.luxury-cursor {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 162, 101, 0.5);
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s var(--ease-luxury),
+    opacity 0.4s ease,
+    width 0.4s var(--ease-luxury),
+    height 0.4s var(--ease-luxury);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+
+.luxury-cursor.hovering {
+  width: 44px;
+  height: 44px;
+  border-color: rgba(196, 162, 101, 0.4);
+  background: rgba(196, 162, 101, 0.06);
+}
+
+.luxury-cursor-dot {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+}
+
+/* ── Film Grain Overlay ────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ── Floating Particles ────────────────────────────────── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 162, 101, 0.6) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: particleFloat 12s infinite ease-in-out;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.4);
+  }
+  30% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.08;
+    transform: translateY(-100px) scale(1);
+  }
+  70% {
+    opacity: 0.15;
+  }
+}
+
+/* ── Typography ────────────────────────────────────────── */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: var(--color-text-primary);
+}
+
+.heading-hero {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 8vw, 9rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.text-label {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.8;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+/* ── Glassmorphism ─────────────────────────────────────── */
+.glass {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(30px) saturate(1.15);
+  -webkit-backdrop-filter: blur(30px) saturate(1.15);
+  border: 1px solid var(--color-border);
+}
+
+.glass-nav {
+  background: rgba(8, 8, 8, 0.6);
+  backdrop-filter: blur(50px) saturate(1.2);
+  -webkit-backdrop-filter: blur(50px) saturate(1.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ── Luxury Button ─────────────────────────────────────── */
+.btn-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.8rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.7s var(--ease-luxury);
+  text-decoration: none;
+}
+
+.btn-luxury::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-luxury);
+  z-index: -1;
+}
+
+.btn-luxury:hover {
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.btn-luxury:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-pill {
+  padding: 0.6rem 1.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  border-radius: 100px;
+  background: rgba(196, 162, 101, 0.85);
+  color: var(--color-bg);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.5s var(--ease-luxury);
+}
+
+.btn-pill:hover {
+  background: rgba(196, 162, 101, 1);
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(196, 162, 101, 0.12);
+}
+
+/* ── Glowing Divider ───────────────────────────────────── */
+.glow-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 162, 101, 0.35) 50%,
+    transparent 100%
+  );
+  opacity: 0.25;
+}
+
+/* ── Section Reveal ────────────────────────────────────── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.reveal-mask {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* ── Image Ambient Glow ────────────────────────────────── */
+.ambient-glow {
+  position: relative;
+}
+
+.ambient-glow::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 162, 101, 0.04) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Video Overlay — Softer, more cinematic ────────────── */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0.15) 0%,
+    rgba(8, 8, 8, 0.05) 35%,
+    rgba(8, 8, 8, 0.2) 65%,
+    rgba(8, 8, 8, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+/* ── Horizontal Scroll ─────────────────────────────────── */
+.fleet-scroll-container {
+  display: flex;
+  gap: 0;
+  will-change: transform;
+}
+
+.fleet-panel {
+  min-width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding-bottom: 6vh;
+}
+
+/* ── Counter Animation ─────────────────────────────────── */
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 0.75rem;
+}
+
+/* ── Membership Card ───────────────────────────────────── */
+.membership-card {
+  background: linear-gradient(
+    145deg,
+    rgba(196, 162, 101, 0.03) 0%,
+    rgba(13, 13, 13, 0.6) 40%,
+    rgba(196, 162, 101, 0.02) 100%
+  );
+  border: 1px solid var(--color-border);
+  padding: 3rem;
+  transition: all 0.7s var(--ease-luxury);
+  position: relative;
+  overflow: hidden;
+}
+
+.membership-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-luxury);
+}
+
+.membership-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-3px);
+  background: linear-gradient(
+    145deg,
+    rgba(196, 162, 101, 0.05) 0%,
+    rgba(13, 13, 13, 0.8) 40%,
+    rgba(196, 162, 101, 0.03) 100%
+  );
+}
+
+.membership-card:hover::before {
+  opacity: 0.6;
+}
+
+/* ── Loading Screen ────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.loading-line {
+  width: 100px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-text {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 162, 101, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 162, 101, 0.35);
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background: rgba(196, 162, 101, 0.2);
+  color: var(--color-text-primary);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .heading-hero {
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    line-height: 0.95;
+  }
+  
+  .luxury-cursor,
+  .luxury-cursor-dot {
+    display: none !important;
+  }
+
+  .fleet-panel {
+    padding-bottom: 4vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading-hero {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+}
